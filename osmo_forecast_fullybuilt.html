@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osmo Planning Overview | Fully Built | May 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-primary: #090909;
+      --bg-card: #111111;
+      --bg-card-hover: #181818;
+      --bg-elevated: #1c1c1c;
+      --border: rgba(255,255,255,0.08);
+      --border-accent: rgba(196,162,104,0.35);
+      --blue: #C4A268;
+      --blue-dim: rgba(196,162,104,0.12);
+      --gold: #D4AA70;
+      --gold-dim: rgba(212,170,112,0.12);
+      --green: #8EA882;
+      --green-dim: rgba(142,168,130,0.12);
+      --coral: #C75B5B;
+      --coral-dim: rgba(199,91,91,0.12);
+      --amber: #C4A268;
+      --amber-dim: rgba(196,162,104,0.12);
+      --text-primary: #F0EDE8;
+      --text-secondary: #8A8780;
+      --text-muted: #4A4845;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(196,162,104,0.05) 0%, transparent 60%),
+        radial-gradient(circle at 15% 85%, rgba(196,162,104,0.03) 0%, transparent 40%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Dot grid texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    /* ─── HEADER ─────────────────────────────────────────── */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0 24px;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.05s forwards;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #C4A268 0%, #8B6E42 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px rgba(196,162,104,0.25);
+    }
+
+    .logo-wordmark {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+    }
+
+    .logo-wordmark span {
+      color: var(--gold);
+    }
+
+    .header-center {
+      text-align: center;
+      flex: 1;
+    }
+
+    .header-center h1 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .header-center .subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .prepared-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-accent);
+      border-radius: 40px;
+      padding: 6px 14px 6px 8px;
+    }
+
+    .prepared-badge .avatar {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--gold), #e67e22);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #1a1000;
+      letter-spacing: 0.02em;
+    }
+
+    .prepared-badge .badge-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .prepared-badge .badge-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* ─── SECTION TITLE ──────────────────────────────────── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-label .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    .section-label h2 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .section-block {
+      margin-top: 40px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    /* ─── KPI CARDS ──────────────────────────────────────── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-accent);
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .kpi-card.blue::before  { background: linear-gradient(90deg, var(--blue), transparent); }
+    .kpi-card.gold::before  { background: linear-gradient(90deg, var(--gold), transparent); }
+    .kpi-card.green::before { background: linear-gradient(90deg, var(--green), transparent); }
+    .kpi-card.coral::before { background: linear-gradient(90deg, var(--gold), transparent); }
+
+    .kpi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card.blue  .kpi-icon { background: var(--blue-dim); }
+    .kpi-card.gold  .kpi-icon { background: var(--gold-dim); }
+    .kpi-card.green .kpi-icon { background: var(--green-dim); }
+    .kpi-card.coral .kpi-icon { background: rgba(196,162,104,0.12); }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-card.blue  .kpi-value { color: #E8DCC8; }
+    .kpi-card.gold  .kpi-value { color: #D4AA70; }
+    .kpi-card.green .kpi-value { color: #A8C49A; }
+    .kpi-card.coral .kpi-value { color: #D4AA70; }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* ─── CHART ──────────────────────────────────────────── */
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), rgba(196,162,104,0.3), transparent);
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .chart-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .chart-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .legend-line {
+      width: 22px;
+      height: 2px;
+      border-radius: 2px;
+    }
+
+    .legend-line.solid { background: #E8DCC8; }
+    .legend-line.dashed {
+      background: repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 5px, transparent 5px, transparent 9px);
+    }
+
+    .chart-container {
+      position: relative;
+      height: 300px;
+    }
+
+    /* ─── SKU TABLE ──────────────────────────────────────── */
+    .sku-table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .sku-table-header {
+      padding: 22px 24px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sku-table-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .sku-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid rgba(196,162,104,0.2);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 10px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.015);
+      white-space: nowrap;
+    }
+
+    thead th:first-child { padding-left: 24px; }
+    thead th:last-child  { padding-right: 24px; }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.035);
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+
+    tbody tr:hover { background: rgba(196,162,104,0.04); }
+
+    tbody td {
+      padding: 13px 16px;
+      font-size: 13px;
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    tbody td:first-child { padding-left: 24px; }
+    tbody td:last-child  { padding-right: 24px; }
+
+    .rank-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+
+    .rank-badge.top3 {
+      background: linear-gradient(135deg, rgba(245,166,35,0.25), rgba(245,166,35,0.05));
+      color: var(--gold);
+      border: 1px solid rgba(245,166,35,0.2);
+    }
+
+    .product-name {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .product-sku {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    .price-cell {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .revenue-cell {
+      min-width: 150px;
+    }
+
+    .rev-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .rev-bar-bg {
+      height: 4px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .rev-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--gold), rgba(196,162,104,0.4));
+      transition: width 1s ease;
+    }
+
+    .trend-arrow {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .trend-up   { color: var(--green); }
+    .trend-flat { color: var(--text-muted); }
+
+    /* ─── SEASONAL PANEL ─────────────────────────────────── */
+    .seasonal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 700px) {
+      .seasonal-grid { grid-template-columns: 1fr; }
+    }
+
+    .seasonal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .seasonal-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .seasonal-card .card-icon {
+      font-size: 26px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .seasonal-card .card-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .seasonal-card .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .seasonal-card .card-stat {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .seasonal-card .card-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .seasonal-card .spike-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 20px;
+      margin-top: 8px;
+    }
+
+    .spike-badge.up {
+      background: var(--green-dim);
+      color: var(--green);
+      border: 1px solid rgba(39,174,96,0.2);
+    }
+
+    .spike-badge.warn {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid rgba(245,166,35,0.2);
+    }
+
+    .spike-badge.peak {
+      background: rgba(196,162,104,0.1);
+      color: var(--gold);
+      border: 1px solid rgba(196,162,104,0.25);
+    }
+
+    /* ─── INVENTORY ALERTS ───────────────────────────────── */
+    .alerts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .alerts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 500px) {
+      .alerts-grid { grid-template-columns: 1fr; }
+    }
+
+    .alert-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .alert-card:hover { transform: translateY(-2px); }
+
+    .alert-card.critical {
+      border-color: rgba(231,76,60,0.3);
+      background: linear-gradient(135deg, rgba(231,76,60,0.06) 0%, var(--bg-card) 60%);
+    }
+
+    .alert-card.warning {
+      border-color: rgba(243,156,18,0.3);
+      background: linear-gradient(135deg, rgba(243,156,18,0.06) 0%, var(--bg-card) 60%);
+    }
+
+    .alert-card.monitor {
+      border-color: rgba(196,162,104,0.25);
+      background: linear-gradient(135deg, rgba(196,162,104,0.05) 0%, var(--bg-card) 60%);
+    }
+
+    .alert-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .alert-status.critical {
+      background: rgba(231,76,60,0.15);
+      color: #fc8080;
+      border: 1px solid rgba(231,76,60,0.3);
+    }
+
+    .alert-status.warning {
+      background: rgba(243,156,18,0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(243,156,18,0.3);
+    }
+
+    .alert-status.monitor {
+      background: rgba(196,162,104,0.12);
+      color: var(--gold);
+      border: 1px solid rgba(196,162,104,0.25);
+    }
+
+    .alert-status .pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    .alert-status.critical .pulse { background: #fc8080; }
+    .alert-status.warning  .pulse { background: #fbbf24; }
+    .alert-status.monitor  .pulse { background: var(--gold); animation: none; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .alert-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .alert-sku {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      margin-top: 2px;
+    }
+
+    .alert-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .alert-stat-item .stat-label {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .alert-stat-item .stat-val {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .alert-card.critical .stat-val.on-hand { color: #d97070; }
+    .alert-card.warning  .stat-val.on-hand { color: #c4a268; }
+    .alert-card.monitor  .stat-val.on-hand { color: var(--gold); }
+    .stat-val.on-order { color: var(--green); }
+
+    .alert-action {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      line-height: 1.4;
+    }
+
+    .alert-action strong { color: var(--text-primary); }
+
+    /* ─── METHODOLOGY ────────────────────────────────────── */
+    .methodology-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .method-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(196,162,104,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .method-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .method-body {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .method-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .method-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-dim);
+      border: 1px solid rgba(196,162,104,0.2);
+      border-radius: 5px;
+      padding: 3px 9px;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    .footer {
+      margin-top: 52px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.5s forwards;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-logo-text {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .footer-center {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .footer-right {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .footer-right a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-block:nth-child(1) { animation-delay: 0.1s; }
+    .section-block:nth-child(2) { animation-delay: 0.18s; }
+    .section-block:nth-child(3) { animation-delay: 0.26s; }
+    .section-block:nth-child(4) { animation-delay: 0.34s; }
+    .section-block:nth-child(5) { animation-delay: 0.42s; }
+    .section-block:nth-child(6) { animation-delay: 0.50s; }
+    .section-block:nth-child(7) { animation-delay: 0.58s; }
+
+    .divider-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 36px 0 8px;
+    }
+
+    .divider-line hr {
+      flex: 1;
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .divider-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ─── FORECAST TABLE SUPPLEMENT ─────────────────────── */
+    .forecast-supplement {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .forecast-supplement { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .forecast-month-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .forecast-month-card.highlight {
+      border-color: rgba(245,166,35,0.35);
+      background: linear-gradient(135deg, rgba(245,166,35,0.07) 0%, var(--bg-card) 70%);
+    }
+
+    .fmc-month {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .fmc-units {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+    }
+
+    .fmc-yoy {
+      font-size: 10px;
+      color: var(--green);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .fmc-note {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+/* ─── TABS ──────────────────────────────────────────────── */
+.tab-nav {
+  display: flex;
+  gap: 4px;
+  margin: 20px 0 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 0;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4A4845;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  margin-bottom: -1px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.tab-btn:hover { color: #8A8780; }
+.tab-btn.active { color: #D4AA70; border-bottom-color: #D4AA70; }
+
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* ─── ASSUMPTIONS BAR ───────────────────────────────────── */
+.assumptions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 0 4px;
+  margin-bottom: 8px;
+}
+
+.assumption-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #111111;
+  border: 1px solid rgba(196,162,104,0.2);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #8A8780;
+}
+
+.assumption-chip strong { color: #D4AA70; }
+
+/* ─── INV TABLE ─────────────────────────────────────────── */
+.inv-table-wrap {
+  background: #111111;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.inv-table-wrap table thead th {
+  background: rgba(255,255,255,0.02);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.inv-table-wrap table tbody tr:hover {
+  background: rgba(196,162,104,0.04);
+}
+
+.doh-cell {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.doh-healthy { color: #A8C49A; }
+.doh-watch   { color: #D4AA70; }
+.doh-critical{ color: #C75B5B; }
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 20px;
+}
+
+.status-pill.healthy { background: rgba(142,168,130,0.12); color: #A8C49A; border: 1px solid rgba(142,168,130,0.25); }
+.status-pill.watch   { background: rgba(212,170,112,0.12); color: #D4AA70; border: 1px solid rgba(212,170,112,0.25); }
+.status-pill.critical{ background: rgba(199,91,91,0.12);   color: #C75B5B; border: 1px solid rgba(199,91,91,0.3); }
+
+.cat-chip {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.05);
+  color: #4A4845;
+  margin-top: 2px;
+  display: inline-block;
+}
+
+.buy-qty-cell {
+  font-size: 13px;
+  font-weight: 700;
+  color: #C75B5B;
+}
+
+.buy-qty-cell.zero { color: #4A4845; font-weight: 400; }
+
+/* ─── FBA SECTION ───────────────────────────────────────── */
+.fba-info-box {
+  background: linear-gradient(135deg, rgba(212,170,112,0.07) 0%, #111111 60%);
+  border: 1px solid rgba(212,170,112,0.25);
+  border-radius: 12px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.fba-icon-wrap {
+  width: 44px;
+  height: 44px;
+  background: rgba(212,170,112,0.12);
+  border: 1px solid rgba(212,170,112,0.2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 20px;
+}
+
+.fba-info-title { font-size: 14px; font-weight: 700; color: #F0EDE8; margin-bottom: 6px; }
+.fba-info-body  { font-size: 13px; color: #8A8780; line-height: 1.65; }
+.fba-info-body strong { color: #D4AA70; }
+
+.fba-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.fba-bar-segment {
+  height: 6px;
+  border-radius: 3px;
+}
+
+.fba-bar-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #4A4845;
+  white-space: nowrap;
+}
+
+/* ─── PURCHASE CALENDAR ─────────────────────────────────── */
+.purchase-calendar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 700px) { .purchase-calendar { grid-template-columns: 1fr; } }
+
+.cal-month-card {
+  background: #111111;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cal-month-header {
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cal-month-name { font-size: 13px; font-weight: 700; color: #F0EDE8; }
+.cal-month-total { font-size: 11px; font-weight: 600; color: #D4AA70; }
+
+.cal-month-body { padding: 12px 16px; }
+
+.cal-line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  gap: 8px;
+}
+
+.cal-line:last-child { border-bottom: none; }
+
+.cal-sku-name { font-size: 12px; color: #8A8780; flex: 1; }
+.cal-sku-qty  { font-size: 12px; font-weight: 700; color: #F0EDE8; white-space: nowrap; }
+.cal-sku-val  { font-size: 11px; color: #4A4845; white-space: nowrap; }
+
+.cal-empty { font-size: 12px; color: #4A4845; font-style: italic; padding: 8px 0; }
+
+.inv-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 900px) { .inv-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.inv-kpi-card {
+  background: #111111;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 18px 18px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.inv-kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+}
+
+.inv-kpi-card.gold::before    { background: linear-gradient(90deg, #D4AA70, transparent); }
+.inv-kpi-card.critical::before{ background: linear-gradient(90deg, #C75B5B, transparent); }
+.inv-kpi-card.watch::before   { background: linear-gradient(90deg, #C4A268, transparent); }
+.inv-kpi-card.green::before   { background: linear-gradient(90deg, #8EA882, transparent); }
+
+.inv-kpi-label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #4A4845; margin-bottom: 8px; }
+.inv-kpi-value { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; color: #F0EDE8; }
+.inv-kpi-card.gold .inv-kpi-value     { color: #D4AA70; }
+.inv-kpi-card.critical .inv-kpi-value { color: #C75B5B; }
+.inv-kpi-card.watch .inv-kpi-value    { color: #D4AA70; }
+.inv-kpi-card.green .inv-kpi-value    { color: #A8C49A; }
+.inv-kpi-sub { font-size: 11.5px; color: #4A4845; margin-top: 5px; }
+
+.demand-split-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 8px 0 4px;
+}
+
+.demand-split-bar .shopify-seg { background: #E8DCC8; }
+.demand-split-bar .fba-seg     { background: #D4AA70; opacity: 0.6; }
+
+.demand-split-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #4A4845;
+}
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- ─── HEADER ─────────────────────────────────────────── -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11 2L4 11H10L9 18L16 9H10L11 2Z" fill="white" stroke="white" stroke-width="0.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="logo-wordmark">FULLY <span>BUILT</span></div>
+    </div>
+
+    <div class="header-center">
+      <h1>Osmo Planning Overview</h1>
+      <div class="subtitle">12-Month Sales Analysis &amp; 6-Month Forward Forecast &mdash; May 2026</div>
+    </div>
+
+    <div class="prepared-badge">
+      <div class="avatar">OS</div>
+      <div>
+        <div class="badge-text">Prepared for</div>
+        <div class="badge-name">Osmo</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── TAB NAV ─────────────────────────────────────────── -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="tab-overview">Overview &amp; Forecast</button>
+    <button class="tab-btn" data-tab="tab-sku">SKU Detail &amp; Inventory Planning</button>
+    <button class="tab-btn" data-tab="tab-fba">FBA Planning</button>
+  </nav>
+
+  <div id="tab-overview" class="tab-pane active">
+
+  <!-- ─── KPI SUMMARY ────────────────────────────────────── -->
+  <div class="section-block">
+    <div class="section-label">
+      <div class="dot"></div>
+      <h2>12-Month Performance Summary</h2>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card blue">
+        <div class="kpi-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8DCC8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="kpi-label">Total Units Sold (LTM)</div>
+        <div class="kpi-value">10,488</div>
+        <div class="kpi-sub">May 2025 &ndash; Apr 2026</div>
+      </div>
+      <div class="kpi-card gold">
+        <div class="kpi-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <div class="kpi-label">Est. Revenue (LTM)</div>
+        <div class="kpi-value">$312,400</div>
+        <div class="kpi-sub">Blended avg price across SKUs</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <div class="kpi-label">Active SKUs</div>
+        <div class="kpi-value">235</div>
+        <div class="kpi-sub">Across all product lines</div>
+      </div>
+      <div class="kpi-card coral">
+        <div class="kpi-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AA70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="kpi-label">Peak Month</div>
+        <div class="kpi-value">Dec '25</div>
+        <div class="kpi-sub">2,482 units — Chef Collection launch</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SALES CHART ────────────────────────────────────── -->
+  <div class="section-block">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Monthly Sales &amp; 6-Month Forecast</div>
+          <div class="chart-subtitle">Actual unit sales (May 2025 &ndash; Apr 2026) with seasonal-indexed forward projections</div>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-line solid"></div>
+            Actual Sales
+          </div>
+          <div class="legend-item">
+            <div class="legend-line dashed"></div>
+            Forecast (Proj.)
+          </div>
+        </div>
+      </div>
+      <div class="chart-container">
+        <canvas id="salesChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Forecast month cards -->
+    <div class="forecast-supplement">
+      <div class="forecast-month-card">
+        <div class="fmc-month">May '26</div>
+        <div class="fmc-units">807</div>
+        <div class="fmc-yoy">+15% YoY</div>
+        <div class="fmc-note">Summer baseline</div>
+      </div>
+      <div class="forecast-month-card">
+        <div class="fmc-month">Jun '26</div>
+        <div class="fmc-units">722</div>
+        <div class="fmc-yoy">+15% YoY</div>
+        <div class="fmc-note">Summer baseline</div>
+      </div>
+      <div class="forecast-month-card">
+        <div class="fmc-month">Jul '26</div>
+        <div class="fmc-units">718</div>
+        <div class="fmc-yoy">+15% YoY</div>
+        <div class="fmc-note">Summer baseline</div>
+      </div>
+      <div class="forecast-month-card">
+        <div class="fmc-month">Aug '26</div>
+        <div class="fmc-units">1,074</div>
+        <div class="fmc-yoy">+15% YoY</div>
+        <div class="fmc-note">Pre-season ramp</div>
+      </div>
+      <div class="forecast-month-card highlight">
+        <div class="fmc-month">Sep '26</div>
+        <div class="fmc-units">1,279</div>
+        <div class="fmc-yoy">+15% YoY</div>
+        <div class="fmc-note">Pumpkin spike</div>
+      </div>
+      <div class="forecast-month-card">
+        <div class="fmc-month">Oct '26</div>
+        <div class="fmc-units">521</div>
+        <div class="fmc-yoy">+15% YoY</div>
+        <div class="fmc-note">Post-season norm.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TOP 10 SKUs ────────────────────────────────────── -->
+  <div class="section-block">
+    <div class="section-label">
+      <div class="dot" style="background: var(--gold); box-shadow: 0 0 8px var(--gold);"></div>
+      <h2>Top 10 SKUs by Volume (LTM)</h2>
+    </div>
+    <div class="sku-table-wrap">
+      <div class="sku-table-header">
+        <div class="sku-table-title">Product Performance Breakdown</div>
+        <div class="sku-badge">May 2025 &ndash; Apr 2026</div>
+      </div>
+      <div style="overflow-x: auto;">
+        <table id="skuTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Product</th>
+              <th>Units LTM</th>
+              <th>Avg Price</th>
+              <th>Est. Revenue</th>
+              <th style="text-align:center;">Trend</th>
+            </tr>
+          </thead>
+          <tbody id="skuTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── SEASONAL INTELLIGENCE ─────────────────────────── -->
+  <div class="section-block">
+    <div class="section-label">
+      <div class="dot" style="background: var(--gold); box-shadow: 0 0 8px var(--gold);"></div>
+      <h2>Seasonal Intelligence</h2>
+    </div>
+    <div class="seasonal-grid">
+
+      <div class="seasonal-card">
+        <span class="card-icon">&#9728;&#65039;</span>
+        <div class="card-label">Summer Window &mdash; Jun &ndash; Aug</div>
+        <div class="card-title">Summer Baseline</div>
+        <div class="card-stat" style="color: #E8DCC8;">729</div>
+        <div class="card-note">Average units per month during summer. Stable, predictable demand — ideal window for inventory positioning ahead of September surge.</div>
+        <div class="spike-badge up">&#9650; Steady baseline</div>
+      </div>
+
+      <div class="seasonal-card">
+        <span class="card-icon">&#127873;</span>
+        <div class="card-label">Holiday Peak &mdash; Nov &ndash; Dec</div>
+        <div class="card-title">Holiday Peak Period</div>
+        <div class="card-stat" style="color: #D4AA70;">1,787</div>
+        <div class="card-note">Average units/month during holiday window — <strong style="color: var(--text-primary);">2.4x summer baseline</strong>. Chef Collection gift sets dominate. Dec 2025 set all-time record at 2,482 units.</div>
+        <div class="spike-badge peak">&#9733; 2.4x Baseline</div>
+      </div>
+
+      <div class="seasonal-card">
+        <span class="card-icon">&#127809;</span>
+        <div class="card-label">Seasonal Spike &mdash; September</div>
+        <div class="card-title">Pumpkin Spice Surge</div>
+        <div class="card-stat" style="color: var(--gold);">+78%</div>
+        <div class="card-note">September consistently spikes vs. prior month driven by Pumpkin Spice seasonal line. Pre-position inventory by <strong style="color: var(--text-primary);">August 1</strong> to avoid stockouts.</div>
+        <div class="spike-badge warn">&#9889; Sept. Spike Detected</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── INVENTORY ALERTS ───────────────────────────────── -->
+  <div class="section-block">
+    <div class="section-label">
+      <div class="dot" style="background: var(--coral); box-shadow: 0 0 8px var(--coral); animation: pulse 1.5s infinite;"></div>
+      <h2>Inventory Alerts &mdash; Action Required</h2>
+    </div>
+    <div class="alerts-grid">
+
+      <div class="alert-card critical">
+        <div class="alert-status critical">
+          <div class="pulse"></div>
+          Critical
+        </div>
+        <div class="alert-name">
+          Rechargeable Electric Salt Grinder
+          <div class="alert-sku">WHITE-GRINDER</div>
+        </div>
+        <div class="alert-stats">
+          <div class="alert-stat-item">
+            <div class="stat-label">On Hand</div>
+            <div class="stat-val on-hand">0</div>
+          </div>
+          <div class="alert-stat-item">
+            <div class="stat-label">On Order</div>
+            <div class="stat-val on-order">1,031</div>
+          </div>
+        </div>
+        <div class="alert-action"><strong>Action:</strong> Confirm PO lead time. Must arrive pre-Sept surge. Risk of stockout during peak season.</div>
+      </div>
+
+      <div class="alert-card critical">
+        <div class="alert-status critical">
+          <div class="pulse"></div>
+          Critical
+        </div>
+        <div class="alert-name">
+          Rechargeable Electric Pepper Grinder
+          <div class="alert-sku">BLACK-GRINDER</div>
+        </div>
+        <div class="alert-stats">
+          <div class="alert-stat-item">
+            <div class="stat-label">On Hand</div>
+            <div class="stat-val on-hand">0</div>
+          </div>
+          <div class="alert-stat-item">
+            <div class="stat-label">On Order</div>
+            <div class="stat-val on-order">1,010</div>
+          </div>
+        </div>
+        <div class="alert-action"><strong>Action:</strong> Critical for holiday prep bundles. Expedite if possible — holiday lead times compress fast.</div>
+      </div>
+
+      <div class="alert-card warning">
+        <div class="alert-status warning">
+          <div class="pulse"></div>
+          Warning
+        </div>
+        <div class="alert-name">
+          Creamy Pesto Sea Salt
+          <div class="alert-sku">PESTO-SALT</div>
+        </div>
+        <div class="alert-stats">
+          <div class="alert-stat-item">
+            <div class="stat-label">On Hand</div>
+            <div class="stat-val on-hand">0</div>
+          </div>
+          <div class="alert-stat-item">
+            <div class="stat-label">On Order</div>
+            <div class="stat-val on-order">87</div>
+          </div>
+        </div>
+        <div class="alert-action"><strong>Action:</strong> Monitor incoming PO. Low on-order qty — reassess reorder point vs. summer demand.</div>
+      </div>
+
+      <div class="alert-card warning">
+        <div class="alert-status warning">
+          <div class="pulse"></div>
+          Warning
+        </div>
+        <div class="alert-name">
+          Chicken &amp; Herbs Sea Salt
+          <div class="alert-sku">CHICKEN-HERBS</div>
+        </div>
+        <div class="alert-stats">
+          <div class="alert-stat-item">
+            <div class="stat-label">On Hand</div>
+            <div class="stat-val on-hand">0</div>
+          </div>
+          <div class="alert-stat-item">
+            <div class="stat-label">On Order</div>
+            <div class="stat-val on-order">122</div>
+          </div>
+        </div>
+        <div class="alert-action"><strong>Action:</strong> On-order qty should cover near-term demand. Track receipt date closely.</div>
+      </div>
+
+      <div class="alert-card monitor">
+        <div class="alert-status monitor">
+          <div class="pulse"></div>
+          Monitor
+        </div>
+        <div class="alert-name">
+          Flakey White Sea Salt (Standard)
+          <div class="alert-sku">FLAKEY-WHITE-STD</div>
+        </div>
+        <div class="alert-stats">
+          <div class="alert-stat-item">
+            <div class="stat-label">Std. Available</div>
+            <div class="stat-val on-hand" style="color: var(--gold);">0</div>
+          </div>
+          <div class="alert-stat-item">
+            <div class="stat-label">Chef Coll. Stock</div>
+            <div class="stat-val on-order">1,683</div>
+          </div>
+        </div>
+        <div class="alert-action"><strong>Action:</strong> Channel shift confirmed — demand migrating to Chef Collection SKU. Monitor conversion rate and reorder standard if needed.</div>
+      </div>
+
+      <div class="alert-card monitor">
+        <div class="alert-status monitor">
+          <div class="pulse"></div>
+          Monitor
+        </div>
+        <div class="alert-name">
+          Roasted Garlic Sea Salt (Standard)
+          <div class="alert-sku">ROASTED-GARLIC-STD</div>
+        </div>
+        <div class="alert-stats">
+          <div class="alert-stat-item">
+            <div class="stat-label">Std. Available</div>
+            <div class="stat-val on-hand" style="color: var(--gold);">0</div>
+          </div>
+          <div class="alert-stat-item">
+            <div class="stat-label">Chef Coll. Stock</div>
+            <div class="stat-val on-order">321</div>
+          </div>
+        </div>
+        <div class="alert-action"><strong>Action:</strong> Demand may be shifting to premium Chef line. Review which channel is fulfilling orders to determine if standard restock is needed.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── METHODOLOGY ────────────────────────────────────── -->
+  <div class="section-block">
+    <div class="section-label">
+      <div class="dot" style="background: var(--text-muted);"></div>
+      <h2>Forecast Methodology</h2>
+    </div>
+    <div class="methodology-card">
+      <div class="method-icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C4A268" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/><path d="M15.54 8.46a5 5 0 010 7.07M8.46 8.46a5 5 0 000 7.07"/>
+        </svg>
+      </div>
+      <div>
+        <div class="method-title">How Fully Built Builds Your Forecast</div>
+        <div class="method-body">
+          Fully Built uses a <strong style="color: var(--text-primary);">12-month weighted moving average</strong> combined with <strong style="color: var(--text-primary);">seasonal index multipliers</strong> derived from your brand's own historical patterns — not generic industry benchmarks. Each month's index is recalculated as new POS data flows in, ensuring the forecast adapts to your actual sales velocity. Growth trend overlays (currently +15% YoY for Osmo) are applied on top of the seasonal baseline to reflect channel expansion and brand momentum.
+          <br /><br />
+          Forecasts are refreshed monthly as live data is ingested from your 3PL, Shopify, and Amazon channels. Inventory positions are cross-referenced against forward projections to surface stockout risk at least 60–90 days ahead of need.
+        </div>
+        <div class="method-tags">
+          <div class="method-tag">12-Mo. Weighted Moving Avg</div>
+          <div class="method-tag">Seasonal Index Multipliers</div>
+          <div class="method-tag">+15% YoY Growth Overlay</div>
+          <div class="method-tag">Shopify Integration</div>
+          <div class="method-tag">Amazon Channel Data</div>
+          <div class="method-tag">3PL Live Feed</div>
+          <div class="method-tag">Monthly Refresh Cycle</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <div class="logo-icon" style="width: 28px; height: 28px; border-radius: 6px;">
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
+          <path d="M11 2L4 11H10L9 18L16 9H10L11 2Z" fill="white"/>
+        </svg>
+      </div>
+      <div class="footer-logo-text">Fully Built</div>
+    </div>
+    <div class="footer-center">
+      Confidential &mdash; Prepared by Fully Built &nbsp;|&nbsp; May 2026<br />
+      <span style="color: var(--text-muted); font-size: 10.5px;">Total Inventory Value on Hand: ~$394,000 &nbsp;&bull;&nbsp; Fulfillment: Fully Built / Primary Warehouse</span>
+    </div>
+    <div class="footer-right">
+      <a href="https://fullybuilt.com" target="_blank">fullybuilt.com</a><br />
+      <span style="font-size: 10.5px;">&#169; 2026 Fully Built. All rights reserved.</span>
+    </div>
+  </footer>
+
+  </div><!-- end tab-overview -->
+
+  <!-- ─── SKU DETAIL TAB ──────────────────────────────────── -->
+  <div id="tab-sku" class="tab-pane">
+
+    <!-- Assumptions bar -->
+    <div class="assumptions-bar" style="margin-top: 24px;">
+      <div class="assumption-chip">⏱ Lead Time: <strong>45 Days</strong></div>
+      <div class="assumption-chip">🎯 Target DOH: <strong>90 Days</strong></div>
+      <div class="assumption-chip">📦 FBA Demand: <strong>+75% of Shopify velocity</strong></div>
+      <div class="assumption-chip">🔄 Data Source: <strong>ShipHero 3PL + LTM Sales</strong></div>
+      <div class="assumption-chip">⚠️ Reorder Point: <strong>DOH ≤ 45 days</strong></div>
+    </div>
+
+    <!-- KPI cards -->
+    <div class="inv-kpi-grid" id="inv-kpi-grid"></div>
+
+    <!-- Main SKU Table -->
+    <div class="section-block" style="margin-top: 0; opacity: 1; animation: none;">
+      <div class="section-label">
+        <div class="dot" style="background: #D4AA70; box-shadow: 0 0 8px #D4AA70;"></div>
+        <h2>SKU Inventory Depth — Shopify vs. Shopify + FBA</h2>
+      </div>
+      <div class="inv-table-wrap">
+        <div style="overflow-x: auto;">
+          <table id="invTable">
+            <thead>
+              <tr>
+                <th style="padding-left:20px;">Product</th>
+                <th>On Hand</th>
+                <th>On Order</th>
+                <th>Shopify<br>Daily</th>
+                <th>FBA Daily<br>(+75%)</th>
+                <th>Total<br>Daily</th>
+                <th>DOH<br>Shopify</th>
+                <th>DOH<br>w/ FBA</th>
+                <th>Status<br>(FBA)</th>
+                <th>Rec. Buy<br>Qty</th>
+                <th style="padding-right:20px;">Buy Value<br>(at cost)</th>
+              </tr>
+            </thead>
+            <tbody id="invTableBody"></tbody>
+          </table>
+        </div>
+        <div style="padding: 10px 20px 12px; font-size: 10.5px; color: #4A4845; border-top: 1px solid rgba(255,255,255,0.05);">
+          * DOH = Days on Hand. Rec. Buy Qty sized to 90-day supply (Shopify + FBA combined). Buy Value uses ShipHero unit cost.
+        </div>
+      </div>
+    </div>
+
+    <!-- FBA Channel Illustration -->
+    <div class="section-block" style="margin-top: 36px; opacity: 1; animation: none;">
+      <div class="section-label">
+        <div class="dot" style="background: #D4AA70; box-shadow: 0 0 8px #D4AA70;"></div>
+        <h2>Amazon FBA Channel Expansion — Illustration</h2>
+      </div>
+
+      <div class="fba-info-box">
+        <div class="fba-icon-wrap">📦</div>
+        <div>
+          <div class="fba-info-title">What happens if FBA launches today?</div>
+          <div class="fba-info-body">
+            This model assumes Amazon FBA demand will run at <strong>75% of Shopify velocity</strong> — a conservative estimate based on typical DTC-to-Amazon lift for premium food & lifestyle brands in year one. At this rate, total daily demand increases by <strong>1.75×</strong> across all SKUs.<br><br>
+            The table below shows the <strong>recommended initial FBA shipment</strong> per SKU — sized to a 90-day FBA supply buffer — along with how current inventory covers both channels. Red rows require an immediate purchase order before FBA can be safely activated.
+          </div>
+          <div style="margin-top: 14px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <div>
+              <div style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A4845; margin-bottom: 4px;">Demand Split (FBA Active)</div>
+              <div class="demand-split-bar" style="width: 200px;">
+                <div class="shopify-seg" style="width: 57%;"></div>
+                <div class="fba-seg" style="width: 43%;"></div>
+              </div>
+              <div class="demand-split-labels" style="width: 200px;">
+                <span>Shopify 57%</span>
+                <span>FBA 43%</span>
+              </div>
+            </div>
+            <div style="font-size: 12px; color: #8A8780; max-width: 340px; line-height: 1.5;">
+              Shopify = 1 ÷ 1.75 = <strong style="color: #E8DCC8;">57%</strong> of total. FBA = 0.75 ÷ 1.75 = <strong style="color: #D4AA70;">43%</strong> of total demand once both channels are live.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="inv-table-wrap">
+        <div class="sku-table-header" style="padding: 16px 20px 14px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between;">
+          <div style="font-size: 15px; font-weight: 700; color: #F0EDE8;">Recommended Initial FBA Shipment — Top 10 SKUs</div>
+          <div style="font-size: 11px; font-weight: 600; color: #D4AA70; background: rgba(212,170,112,0.1); border: 1px solid rgba(212,170,112,0.2); padding: 3px 10px; border-radius: 20px;">90-Day FBA Buffer</div>
+        </div>
+        <div style="overflow-x: auto;">
+          <table id="fbaTable">
+            <thead>
+              <tr>
+                <th style="padding-left:20px;">#</th>
+                <th>Product</th>
+                <th>Shopify Daily</th>
+                <th>FBA Daily (75%)</th>
+                <th>FBA 90-Day Qty</th>
+                <th>Current Inventory</th>
+                <th>Gap to Cover FBA</th>
+                <th style="padding-right:20px;">FBA Shipment Est.</th>
+              </tr>
+            </thead>
+            <tbody id="fbaIllusBody"></tbody>
+          </table>
+        </div>
+        <div style="padding: 10px 20px 12px; font-size: 10.5px; color: #4A4845; border-top: 1px solid rgba(255,255,255,0.05);">
+          * FBA Shipment Est. = unit cost × FBA 90-day qty. Gap shown only where current on-hand + on-order is insufficient to cover both Shopify 90-day supply AND the FBA buffer simultaneously.
+        </div>
+      </div>
+    </div>
+
+    <!-- Purchase Planning Calendar -->
+    <div class="section-block" style="margin-top: 36px; opacity: 1; animation: none;">
+      <div class="section-label">
+        <div class="dot" style="background: #8EA882; box-shadow: 0 0 8px #8EA882;"></div>
+        <h2>90-Day Purchase Planning Calendar</h2>
+      </div>
+      <div class="purchase-calendar" id="purchaseCalendar"></div>
+    </div>
+
+    <!-- Footer (duplicate for tab 2) -->
+    <footer class="footer" style="opacity: 1; animation: none;">
+      <div class="footer-logo">
+        <div class="logo-icon" style="width: 28px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, #C4A268 0%, #8B6E42 100%);">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><path d="M11 2L4 11H10L9 18L16 9H10L11 2Z" fill="white"/></svg>
+        </div>
+        <div class="footer-logo-text">Fully Built</div>
+      </div>
+      <div class="footer-center">
+        Confidential — Prepared by Fully Built &nbsp;|&nbsp; May 2026<br />
+        <span style="color: #4A4845; font-size: 10.5px;">ShipHero Data &nbsp;•&nbsp; 45-Day Lead Time &nbsp;•&nbsp; FBA +75% Model</span>
+      </div>
+      <div class="footer-right">
+        <a href="https://fullybuilt.com" target="_blank" style="color: #D4AA70; text-decoration: none;">fullybuilt.com</a><br />
+        <span style="font-size: 10.5px; color: #4A4845;">© 2026 Fully Built. All rights reserved.</span>
+      </div>
+    </footer>
+
+  </div><!-- end tab-sku -->
+
+  <!-- ─── FBA PLANNING TAB ─────────────────────────────────── -->
+  <div id="tab-fba" class="tab-pane">
+
+    <!-- Assumptions bar -->
+    <div class="assumptions-bar" style="margin-top: 24px;">
+      <div class="assumption-chip">🎯 Target: <strong>90 Days</strong></div>
+      <div class="assumption-chip">➕ Buffer: <strong>+8 Days</strong></div>
+      <div class="assumption-chip">📦 FBA Demand: <strong>75% of Shopify velocity</strong></div>
+      <div class="assumption-chip">📊 Peak Model: <strong>BFCM × 2.8 | Summer × 0.82</strong></div>
+      <div class="assumption-chip">⚠️ Critical Threshold: <strong>DOS ≤ 45 days</strong></div>
+      <div class="assumption-chip" style="background: rgba(199,91,91,0.12); border-color: rgba(199,91,91,0.35); color: #C75B5B;">⚡ Illustrative — connect Seller Central for live data</div>
+    </div>
+
+    <!-- Summary KPI strip -->
+    <div id="fba-kpi-strip" style="display:flex; gap:16px; margin-top:20px; flex-wrap:wrap;"></div>
+
+    <!-- Main FBA Table -->
+    <div class="section-block" style="margin-top: 20px; opacity: 1; animation: none; padding: 0; overflow: hidden;">
+      <div class="section-label" style="padding: 20px 24px 16px;">
+        <div class="dot" style="background: #C4A268; box-shadow: 0 0 8px rgba(196,162,104,0.6);"></div>
+        <h2>Amazon FBA Replenishment Model — 90-Day Planning Horizon</h2>
+      </div>
+
+      <div style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+        <table id="fbaTable" style="width: max-content; min-width: 100%; border-collapse: collapse; font-size: 12px;">
+          <thead>
+            <!-- Group header row -->
+            <tr id="fba-group-row" style="background: #1c1c1c;">
+              <th colspan="4" style="padding: 10px 16px; text-align:left; border-bottom: 1px solid rgba(255,255,255,0.06); font-size:10px; color:#4A4845; font-weight:600; letter-spacing:0.08em; white-space:nowrap;"></th>
+              <th colspan="4" style="padding: 10px 16px; text-align:center; border-bottom: 2px solid rgba(196,162,104,0.5); font-size:10px; color:#C4A268; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; white-space:nowrap; border-left: 1px solid rgba(196,162,104,0.2);">AMAZON STOCK LEVEL</th>
+              <th colspan="6" style="padding: 10px 16px; text-align:center; border-bottom: 2px solid rgba(212,170,112,0.5); font-size:10px; color:#D4AA70; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; white-space:nowrap; border-left: 1px solid rgba(212,170,112,0.2);">SALES ANALYSIS PER DAY</th>
+              <th colspan="6" style="padding: 10px 16px; text-align:center; border-bottom: 2px solid rgba(142,168,130,0.5); font-size:10px; color:#8EA882; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; white-space:nowrap; border-left: 1px solid rgba(142,168,130,0.2);">DAYS OF SUPPLY @ AMAZON</th>
+              <th colspan="4" style="padding: 10px 16px; text-align:center; border-bottom: 2px solid rgba(199,91,91,0.5); font-size:10px; color:#C75B5B; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; white-space:nowrap; border-left: 1px solid rgba(199,91,91,0.2);">REPLENISHMENT SUGGESTIONS · 90 DAYS</th>
+            </tr>
+            <!-- Column header row -->
+            <tr style="background: #161616;">
+              <!-- Info cols -->
+              <th style="padding:10px 8px 10px 20px; text-align:left; font-size:10px; color:#8A8780; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08); position:sticky; left:0; background:#161616; z-index:2;">SKU</th>
+              <th style="padding:10px 8px; text-align:left; font-size:10px; color:#8A8780; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">PRODUCT</th>
+              <th style="padding:10px 8px; text-align:center; font-size:10px; color:#8A8780; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">CAT</th>
+              <th style="padding:10px 8px; text-align:center; font-size:10px; color:#8A8780; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">PRIORITY</th>
+              <!-- Stock cols -->
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#C4A268; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08); border-left:1px solid rgba(196,162,104,0.15);">AVAIL.</th>
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#C4A268; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">RESERVED</th>
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#C4A268; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">INBOUND</th>
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#C4A268; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">TOTAL</th>
+              <!-- Sales cols -->
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#D4AA70; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08); border-left:1px solid rgba(212,170,112,0.15);">BFCM '24<br><span style="font-weight:400;color:#4A4845;">/day</span></th>
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#D4AA70; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">SUM '25<br><span style="font-weight:400;color:#4A4845;">/day</span></th>
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#D4AA70; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">OCT '25<br><span style="font-weight:400;color:#4A4845;">/day</span></th>
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#D4AA70; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">BFCM '25<br><span style="font-weight:400;color:#4A4845;">/day</span></th>
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#D4AA70; font-weight:700; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">MAX AVG<br><span style="font-weight:400;color:#4A4845;">/day</span></th>
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#D4AA70; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">AVG MO.<br><span style="font-weight:400;color:#4A4845;">units</span></th>
+              <!-- DOS cols -->
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#8EA882; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08); border-left:1px solid rgba(142,168,130,0.15);">DOS @<br>AVAIL.</th>
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#8EA882; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">DOS @<br>RESERV.</th>
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#8EA882; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">DOS @<br>INBOUND</th>
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#8EA882; font-weight:700; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">TOTAL<br>DOS</th>
+              <th style="padding:10px 8px; text-align:center; font-size:10px; color:#8EA882; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">NORMAL<br><span style="color:#4A4845;">(90d)</span></th>
+              <th style="padding:10px 8px; text-align:center; font-size:10px; color:#8EA882; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">INC.<br><span style="color:#4A4845;">(+8d)</span></th>
+              <!-- Replenishment cols -->
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#C75B5B; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08); border-left:1px solid rgba(199,91,91,0.15);">DAYS<br>REQ'D</th>
+              <th style="padding:10px 8px; text-align:center; font-size:10px; color:#C75B5B; font-weight:600; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">STATUS</th>
+              <th style="padding:10px 8px; text-align:right; font-size:10px; color:#C75B5B; font-weight:700; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">INV.<br>REQUIRED</th>
+              <th style="padding:10px 8px 10px 8px; text-align:center; font-size:10px; color:#C75B5B; font-weight:700; letter-spacing:0.06em; white-space:nowrap; border-bottom:1px solid rgba(255,255,255,0.08);">PRIORITY</th>
+            </tr>
+          </thead>
+          <tbody id="fbaTableBody"></tbody>
+        </table>
+      </div>
+      <div style="padding:10px 20px 14px; font-size:10.5px; color:#4A4845; border-top:1px solid rgba(255,255,255,0.05); line-height:1.6;">
+        * FBA stock levels are <strong style="color:#8A8780;">estimated projections</strong> based on ShipHero 3PL data (30% of on-hand assumed allocated to Amazon FBA; 45% of on-order as inbound). Connect Amazon Seller Central API for live accuracy.
+        Sales per day = Shopify LTM velocity × 0.75 FBA multiplier with seasonal adjustment factors. Target = 90 days + 8-day replenishment buffer = 98 days total.
+        <strong style="color:#C75B5B;">Critical</strong> = DOS ≤ 45 days. <strong style="color:#D4AA70;">Required</strong> = DOS 46–97. <strong style="color:#8EA882;">Not Required</strong> = DOS ≥ 98.
+      </div>
+    </div>
+
+    <!-- Fully Built footer -->
+    <footer style="display:flex; justify-content:space-between; align-items:center; padding:24px 0 32px; border-top:1px solid rgba(255,255,255,0.06); margin-top:32px;">
+      <div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#4A4845;">Powered by</div>
+        <div style="font-size:15px; font-weight:800; color:#D4AA70; letter-spacing:0.06em; margin-top:2px;">FULLY BUILT</div>
+        <div style="font-size:10.5px; color:#4A4845; margin-top:1px;">Supply Chain &amp; Demand Planning</div>
+      </div>
+      <div style="text-align:right;">
+        <a href="https://fullybuilt.com" target="_blank" style="color:#D4AA70; text-decoration:none;">fullybuilt.com</a><br />
+        <span style="font-size:10.5px; color:#4A4845;">© 2026 Fully Built. All rights reserved.</span>
+      </div>
+    </footer>
+
+  </div><!-- end tab-fba -->
+
+</div>
+
+<script>
+  /* ─── DATA ─────────────────────────────────────────────── */
+  const actualLabels  = ['May 25','Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26'];
+  const forecastLabels= ['May 26','Jun 26','Jul 26','Aug 26','Sep 26','Oct 26'];
+  const allLabels     = [...actualLabels, ...forecastLabels];
+
+  const actualData    = [701,628,624,934,1112,453,1092,2482,712,403,678,667];
+  const forecastData  = [807,722,718,1074,1279,521];
+
+  // Chart datasets: actual padded with nulls for forecast months, vice versa
+  const actualPadded   = [...actualData, ...forecastData.map(()=>null)];
+  const forecastPadded = [...actualData.map(()=>null), ...forecastData];
+  // Bridge point: connect last actual to first forecast
+  forecastPadded[actualData.length - 1] = actualData[actualData.length - 1];
+
+  /* ─── CHART ─────────────────────────────────────────────── */
+  const ctx = document.getElementById('salesChart').getContext('2d');
+
+  const blueGradient = ctx.createLinearGradient(0, 0, 0, 300);
+  blueGradient.addColorStop(0, 'rgba(232,220,200,0.18)');
+  blueGradient.addColorStop(1, 'rgba(232,220,200,0.00)');
+
+  const dividerPlugin = {
+    id: 'verticalDivider',
+    afterDraw(chart) {
+      const { ctx, scales: { x, y } } = chart;
+      const dividerIndex = actualData.length - 1; // between index 11 and 12
+      const xPos = x.getPixelForValue(dividerIndex) + (x.getPixelForValue(dividerIndex + 1) - x.getPixelForValue(dividerIndex)) / 2;
+      ctx.save();
+      ctx.beginPath();
+      ctx.setLineDash([4, 4]);
+      ctx.moveTo(xPos, y.top);
+      ctx.lineTo(xPos, y.bottom);
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fillRect(xPos, y.top, chart.chartArea.right - xPos, y.bottom - y.top);
+
+      ctx.setLineDash([]);
+      ctx.font = '600 10px Inter, system-ui, sans-serif';
+      ctx.fillStyle = 'rgba(196,162,104,0.8)';
+      ctx.letterSpacing = '0.08em';
+      ctx.textAlign = 'center';
+      ctx.fillText('FORECAST ▶', xPos + (chart.chartArea.right - xPos) / 2, y.top + 14);
+      ctx.restore();
+    }
+  };
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: allLabels,
+      datasets: [
+        {
+          label: 'Actual Sales',
+          data: actualPadded,
+          borderColor: '#E8DCC8',
+          borderWidth: 2.5,
+          backgroundColor: blueGradient,
+          fill: true,
+          tension: 0.35,
+          pointBackgroundColor: '#E8DCC8',
+          pointBorderColor: '#090909',
+          pointBorderWidth: 2,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+          spanGaps: false,
+        },
+        {
+          label: 'Forecast (Projected)',
+          data: forecastPadded,
+          borderColor: '#C4A268',
+          borderWidth: 2.5,
+          backgroundColor: 'transparent',
+          borderDash: [7, 4],
+          fill: false,
+          tension: 0.35,
+          pointBackgroundColor: '#C4A268',
+          pointBorderColor: '#090909',
+          pointBorderWidth: 2,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+          spanGaps: false,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#1a1a1a',
+          borderColor: 'rgba(196,162,104,0.2)',
+          borderWidth: 1,
+          titleColor: '#F0EDE8',
+          bodyColor: '#8A8780',
+          padding: 12,
+          titleFont: { size: 12, weight: '700', family: 'Inter' },
+          bodyFont: { size: 12, family: 'Inter' },
+          callbacks: {
+            label(ctx) {
+              if (ctx.raw == null) return null;
+              const label = ctx.dataset.label === 'Forecast (Projected)' ? '📈 Forecast' : '📊 Actual';
+              return `  ${label}: ${ctx.raw.toLocaleString()} units`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
+          ticks: { color: '#4A4845', font: { size: 11, family: 'Inter' }, maxRotation: 0 },
+          border: { display: false }
+        },
+        y: {
+          grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
+          ticks: {
+            color: '#4A4845',
+            font: { size: 11, family: 'Inter' },
+            callback: v => v >= 1000 ? (v/1000).toFixed(1) + 'k' : v
+          },
+          border: { display: false },
+          min: 0,
+        }
+      }
+    },
+    plugins: [dividerPlugin]
+  });
+
+  /* ─── SKU TABLE ─────────────────────────────────────────── */
+  const skus = [
+    { rank:1,  name:'Complete Seasoning Collection', sku:'16904',            units:1804, price:34.85, trend:'up'   },
+    { rank:2,  name:'Flakey White Sea Salt',          sku:'All variants',     units:1489, price:13.99, trend:'up'   },
+    { rank:3,  name:'Mini Grinder Set',               sku:'16560',            units:739,  price:50.00, trend:'up'   },
+    { rank:4,  name:'Full Experience Bundle',         sku:'16966',            units:505,  price:59.99, trend:'flat' },
+    { rank:5,  name:'Seasoning Collection 4pk',       sku:'16898',            units:505,  price:27.88, trend:'flat' },
+    { rank:6,  name:'Black Truffle Sea Salt',         sku:'16010',            units:467,  price:39.99, trend:'up'   },
+    { rank:7,  name:'Applewood Smoked Sea Salt',      sku:'APPLEWOOD',        units:465,  price:16.99, trend:'up'   },
+    { rank:8,  name:'Large Grind Kit',                sku:'16997',            units:349,  price:89.99, trend:'up'   },
+    { rank:9,  name:'Peppercorn Blend Chef',          sku:'Peppercorn-blend', units:290,  price:14.99, trend:'flat' },
+    { rank:10, name:'Classic Trio Bundle',            sku:'62011',            units:193,  price:39.99, trend:'flat' },
+  ];
+
+  const maxRevenue = Math.max(...skus.map(s => s.units * s.price));
+  const tbody = document.getElementById('skuTableBody');
+
+  skus.forEach(s => {
+    const rev = (s.units * s.price).toFixed(0);
+    const revNum = s.units * s.price;
+    const pct = (revNum / maxRevenue * 100).toFixed(1);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><div class="rank-badge ${s.rank <= 3 ? 'top3' : ''}">${s.rank}</div></td>
+      <td>
+        <div class="product-name">${s.name}</div>
+        <div class="product-sku">${s.sku}</div>
+      </td>
+      <td style="font-weight:700; font-size:14px;">${s.units.toLocaleString()}</td>
+      <td class="price-cell">$${s.price.toFixed(2)}</td>
+      <td class="revenue-cell">
+        <div class="rev-label">$${Number(rev).toLocaleString()}</div>
+        <div class="rev-bar-bg">
+          <div class="rev-bar-fill" style="width:0%" data-width="${pct}"></div>
+        </div>
+      </td>
+      <td style="text-align:center;">
+        <span class="trend-arrow ${s.trend === 'up' ? 'trend-up' : 'trend-flat'}">${s.trend === 'up' ? '↑' : '→'}</span>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Animate bars after render
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.rev-bar-fill').forEach(el => {
+      setTimeout(() => { el.style.width = el.dataset.width + '%'; }, 600);
+    });
+  });
+
+  /* ─── TAB SWITCHING ─────────────────────────────────────── */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  /* ─── SKU DETAIL DATA ───────────────────────────────────── */
+  const LEAD_TIME   = 45;
+  const TARGET_DOH  = 90;
+  const FBA_MULT    = 0.75;
+
+  const skuDetails = [
+    { name: "Complete Seasoning Collection 5pk", sku: "16904",               cat: "Bundle",  onHand: 2116, onOrder: 0,    shopifyDaily: 5.01, cost: 15.80 },
+    { name: "Flakey White Sea Salt (Chef)",       sku: "flakey-white-chef",  cat: "Salt",    onHand: 3106, onOrder: 0,    shopifyDaily: 4.14, cost: 4.00  },
+    { name: "Mini Grinder Set",                   sku: "16560",               cat: "Grinder", onHand: 363,  onOrder: 0,    shopifyDaily: 2.05, cost: 18.00 },
+    { name: "Full Experience Bundle",             sku: "16966",               cat: "Bundle",  onHand: 321,  onOrder: 0,    shopifyDaily: 3.37, cost: 22.14 },
+    { name: "Seasoning Collection 4pk",           sku: "16898",               cat: "Bundle",  onHand: 2254, onOrder: 0,    shopifyDaily: 1.40, cost: 14.04 },
+    { name: "Black Truffle Sea Salt (Chef)",      sku: "black-truffle-chef", cat: "Salt",    onHand: 1462, onOrder: 0,    shopifyDaily: 1.60, cost: 12.00 },
+    { name: "Applewood Smoked Sea Salt (Chef)",   sku: "applewood-chef",     cat: "Salt",    onHand: 609,  onOrder: 0,    shopifyDaily: 2.73, cost: 4.00  },
+    { name: "Large Grind Kit",                    sku: "16997",               cat: "Grinder", onHand: 0,    onOrder: 0,    shopifyDaily: 0.97, cost: 27.62 },
+    { name: "Baja Coarse Salt (Chef)",            sku: "BAJA-SALT-chef",     cat: "Salt",    onHand: 708,  onOrder: 0,    shopifyDaily: 1.63, cost: 4.00  },
+    { name: "Peppercorn Blend (Chef)",            sku: "Peppercorn-blend-chef", cat: "Spice", onHand: 1064, onOrder: 0,  shopifyDaily: 1.51, cost: 6.00  },
+    { name: "Roasted Garlic Sea Salt (Chef)",     sku: "roasted-garlic-chef",cat: "Salt",    onHand: 681,  onOrder: 0,    shopifyDaily: 1.62, cost: 5.00  },
+    { name: "Electric Salt Grinder (White)",      sku: "WHITE-GRINDER",      cat: "Grinder", onHand: 0,    onOrder: 1031, shopifyDaily: 0.81, cost: 10.00 },
+    { name: "Electric Pepper Grinder (Black)",    sku: "BLACK-GRINDER",      cat: "Grinder", onHand: 0,    onOrder: 1010, shopifyDaily: 0.45, cost: 10.00 },
+    { name: "Caramel Pumpkin Spice",              sku: "PUMPKIN-CARAMEL",    cat: "Salt",    onHand: 19,   onOrder: 5,    shopifyDaily: 0.65, cost: 4.00  },
+    { name: "Smoked Bacon Sea Salt",              sku: "BACON",              cat: "Salt",    onHand: 0,    onOrder: 125,  shopifyDaily: 0.23, cost: 4.00  },
+  ];
+
+  function dohStatus(doh) {
+    if (doh === Infinity || doh >= 90) return 'healthy';
+    if (doh >= 45) return 'watch';
+    return 'critical';
+  }
+
+  function dohLabel(doh) {
+    if (doh === Infinity) return '∞';
+    if (doh >= 999) return '999+';
+    return Math.round(doh);
+  }
+
+  // Compute
+  const computed = skuDetails.map(s => {
+    const fbaDaily   = s.shopifyDaily * FBA_MULT;
+    const totalDaily = s.shopifyDaily + fbaDaily;
+    const dohShopify = s.shopifyDaily > 0 ? s.onHand / s.shopifyDaily : Infinity;
+    const dohTotal   = totalDaily > 0 ? s.onHand / totalDaily : Infinity;
+    const statusShopify = dohStatus(dohShopify);
+    const statusFBA     = dohStatus(dohTotal);
+    // Recommended buy to 90-day total supply
+    const target90  = Math.ceil(TARGET_DOH * totalDaily);
+    const recBuy    = Math.max(0, target90 - s.onHand - s.onOrder);
+    const buyValue  = recBuy * s.cost;
+    // FBA 90-day qty
+    const fba90     = Math.ceil(TARGET_DOH * fbaDaily);
+    // Gap = how many units short if both channels need 90-day supply
+    const totalNeeded90 = Math.ceil(TARGET_DOH * totalDaily);
+    const fbaGap    = Math.max(0, totalNeeded90 - s.onHand - s.onOrder);
+    const fbaShipEst = fbaGap * s.cost;
+    return { ...s, fbaDaily, totalDaily, dohShopify, dohTotal, statusShopify, statusFBA, recBuy, buyValue, fba90, fbaGap, fbaShipEst };
+  });
+
+  // ── KPI Summary Cards ────────────────────────────────────
+  const totalSKUs   = computed.length;
+  const criticalShopify = computed.filter(s => s.statusShopify === 'critical').length;
+  const criticalFBA     = computed.filter(s => s.statusFBA === 'critical').length;
+  const totalBuyValue   = computed.reduce((sum, s) => sum + s.buyValue, 0);
+
+  const kpiGrid = document.getElementById('inv-kpi-grid');
+  const kpis = [
+    { label: 'SKUs Analyzed',        value: totalSKUs,  sub: 'Key product lines',            cls: 'gold'    },
+    { label: 'At Risk (Shopify)',     value: criticalShopify, sub: 'DOH < 45 days',          cls: 'critical' },
+    { label: 'At Risk (w/ FBA)',      value: criticalFBA,     sub: 'DOH < 45 days w/ FBA demand', cls: 'watch' },
+    { label: 'Rec. Buy Value',        value: '$' + Math.round(totalBuyValue / 1000) + 'K',  sub: 'To reach 90-day supply', cls: 'green' },
+  ];
+  kpis.forEach(k => {
+    const card = document.createElement('div');
+    card.className = `inv-kpi-card ${k.cls}`;
+    card.innerHTML = `<div class="inv-kpi-label">${k.label}</div><div class="inv-kpi-value">${k.value}</div><div class="inv-kpi-sub">${k.sub}</div>`;
+    kpiGrid.appendChild(card);
+  });
+
+  // ── Main Inventory Table ─────────────────────────────────
+  const invTbody = document.getElementById('invTableBody');
+  computed.forEach(s => {
+    const dohSLabel = dohLabel(s.dohShopify);
+    const dohTLabel = dohLabel(s.dohTotal);
+    const sSClass   = `doh-${s.statusShopify}`;
+    const sFClass   = `doh-${s.statusFBA}`;
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td style="padding-left:20px; min-width:200px;">
+        <div style="font-size:13px; font-weight:600; color:#F0EDE8;">${s.name}</div>
+        <div style="font-size:10px; color:#4A4845; font-family:monospace; margin-top:2px;">${s.sku}</div>
+        <div class="cat-chip">${s.cat}</div>
+      </td>
+      <td style="font-weight:700; font-size:13px; color:#F0EDE8;">${s.onHand.toLocaleString()}</td>
+      <td style="font-size:12px; color:${s.onOrder > 0 ? '#A8C49A' : '#4A4845'};">${s.onOrder > 0 ? s.onOrder.toLocaleString() : '—'}</td>
+      <td style="font-size:12px; color:#8A8780;">${s.shopifyDaily.toFixed(2)}</td>
+      <td style="font-size:12px; color:#D4AA70;">${s.fbaDaily.toFixed(2)}</td>
+      <td style="font-size:12px; font-weight:600; color:#E8DCC8;">${s.totalDaily.toFixed(2)}</td>
+      <td><div class="doh-cell ${sSClass}">${dohSLabel}</div></td>
+      <td><div class="doh-cell ${sFClass}">${dohTLabel}</div></td>
+      <td><span class="status-pill ${s.statusFBA}">${s.statusFBA === 'healthy' ? '✓ Healthy' : s.statusFBA === 'watch' ? '⚠ Watch' : '✗ Critical'}</span></td>
+      <td><div class="buy-qty-cell ${s.recBuy === 0 ? 'zero' : ''}">${s.recBuy === 0 ? '—' : s.recBuy.toLocaleString()}</div></td>
+      <td style="padding-right:20px; font-size:12px; color:${s.buyValue > 0 ? '#C75B5B' : '#4A4845'}; font-weight:${s.buyValue > 0 ? '700' : '400'};">${s.buyValue > 0 ? '$' + Math.round(s.buyValue).toLocaleString() : '—'}</td>
+    `;
+    invTbody.appendChild(row);
+  });
+
+  // ── FBA Table (top 10 by Shopify volume) ─────────────────
+  const fbaTop10 = [...computed].sort((a, b) => b.shopifyDaily - a.shopifyDaily).slice(0, 10);
+  const fbaTbody = document.getElementById('fbaIllusBody');
+  fbaTop10.forEach((s, i) => {
+    const gapColor = s.fbaGap > 0 ? '#C75B5B' : '#A8C49A';
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td style="padding-left:20px;"><div style="width:24px;height:24px;border-radius:5px;background:rgba(212,170,112,0.12);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#D4AA70;">${i+1}</div></td>
+      <td>
+        <div style="font-size:13px; font-weight:600; color:#F0EDE8;">${s.name}</div>
+        <div style="font-size:10px; color:#4A4845; font-family:monospace;">${s.sku}</div>
+      </td>
+      <td style="font-size:12px; color:#8A8780;">${s.shopifyDaily.toFixed(2)}/day</td>
+      <td style="font-size:12px; color:#D4AA70; font-weight:600;">${s.fbaDaily.toFixed(2)}/day</td>
+      <td style="font-size:13px; font-weight:700; color:#E8DCC8;">${s.fba90.toLocaleString()} units</td>
+      <td style="font-size:12px; color:${s.onHand > 0 ? '#A8C49A' : '#C75B5B'}; font-weight:600;">${(s.onHand + s.onOrder).toLocaleString()} avail</td>
+      <td style="font-size:13px; font-weight:700; color:${gapColor};">${s.fbaGap > 0 ? '+' + s.fbaGap.toLocaleString() + ' needed' : '✓ Covered'}</td>
+      <td style="padding-right:20px; font-size:12px; font-weight:700; color:${s.fbaGap > 0 ? '#C75B5B' : '#4A4845'};">${s.fbaGap > 0 ? '$' + Math.round(s.fbaShipEst).toLocaleString() : '—'}</td>
+    `;
+    fbaTbody.appendChild(row);
+  });
+
+  // ── Purchase Planning Calendar ───────────────────────────
+  const today = new Date(2026, 4, 12); // May 12 2026
+  const months = [
+    { label: 'May 2026', start: 0,  end: 19  },
+    { label: 'Jun 2026', start: 20, end: 49  },
+    { label: 'Jul 2026', start: 50, end: 80  },
+  ];
+
+  const calEl = document.getElementById('purchaseCalendar');
+  months.forEach((m, mi) => {
+    // Items that need ordering in this window: reorder when dohTotal - LEAD_TIME falls in this window
+    const items = computed.filter(s => {
+      if (s.recBuy === 0) return false;
+      // Days until reorder: max(0, dohTotal - LEAD_TIME)
+      const daysUntilRO = Math.max(0, s.dohTotal - LEAD_TIME);
+      return daysUntilRO >= m.start && daysUntilRO <= m.end;
+    }).sort((a, b) => {
+      const dA = Math.max(0, a.dohTotal - LEAD_TIME);
+      const dB = Math.max(0, b.dohTotal - LEAD_TIME);
+      return dA - dB;
+    });
+
+    // Also include items with dohTotal < LEAD_TIME (already past reorder point)
+    if (mi === 0) {
+      const alreadyPast = computed.filter(s => s.recBuy > 0 && s.dohTotal < LEAD_TIME && !items.includes(s));
+      items.unshift(...alreadyPast);
+    }
+
+    const monthTotal = items.reduce((sum, s) => sum + s.buyValue, 0);
+
+    const card = document.createElement('div');
+    card.className = 'cal-month-card';
+    let linesHTML = '';
+    if (items.length === 0) {
+      linesHTML = '<div class="cal-empty">No purchases required</div>';
+    } else {
+      items.forEach(s => {
+        const daysUntil = Math.max(0, Math.round(s.dohTotal - LEAD_TIME));
+        const urgency = daysUntil === 0 ? ' <span style="color:#C75B5B;font-size:10px;font-weight:700;">ORDER NOW</span>' : ` <span style="color:#4A4845;font-size:10px;">in ${daysUntil}d</span>`;
+        linesHTML += `
+          <div class="cal-line">
+            <div class="cal-sku-name">${s.name.length > 28 ? s.name.slice(0,26)+'…' : s.name}${urgency}</div>
+            <div>
+              <div class="cal-sku-qty">${s.recBuy.toLocaleString()} units</div>
+              <div class="cal-sku-val">$${Math.round(s.buyValue).toLocaleString()}</div>
+            </div>
+          </div>`;
+      });
+    }
+
+    card.innerHTML = `
+      <div class="cal-month-header">
+        <div class="cal-month-name">${m.label}</div>
+        <div class="cal-month-total">${monthTotal > 0 ? '$' + Math.round(monthTotal).toLocaleString() : 'No buys'}</div>
+      </div>
+      <div class="cal-month-body">${linesHTML}</div>
+    `;
+    calEl.appendChild(card);
+  });
+
+  /* ─── FBA PLANNING TAB ──────────────────────────────────────────── */
+  (function buildFBATab() {
+    const NORMAL_DAYS = 90;
+    const INC_DAYS    = 8;
+    const TOTAL_TGT   = NORMAL_DAYS + INC_DAYS; // 98
+
+    // Selling priority by category (bundles/hero SKUs = High)
+    const HIGH_SKU = new Set(["16904", "flakey-white-chef", "16966", "16898"]);
+    function sellingPriority(s) {
+      if (HIGH_SKU.has(s.sku)) return 'High';
+      if (s.cat === 'Grinder') return 'Medium';
+      return 'Medium';
+    }
+
+    // Seasonal multipliers applied to FBA base daily (shopifyDaily × 0.75)
+    const MUL = { bfcm24: 2.20, summer25: 0.82, oct25: 0.70, bfcm25: 2.80 };
+
+    function fmt1(n)  { return isFinite(n) && !isNaN(n) ? n.toFixed(1)  : '—'; }
+    function fmtI(n)  { return isFinite(n) && !isNaN(n) ? Math.round(n).toLocaleString() : '—'; }
+    function fmtD(n)  {
+      if (!isFinite(n) || isNaN(n)) return '∞';
+      return Math.round(n) > 999 ? '999+' : Math.round(n).toString();
+    }
+
+    let critCount = 0, reqCount = 0, okCount = 0, totalInvReq = 0;
+    const rows = skuDetails.map(s => {
+      const fbaBase   = +(s.shopifyDaily * FBA_MULT).toFixed(3);
+      const bfcm24d   = +(fbaBase * MUL.bfcm24).toFixed(2);
+      const summer25d = +(fbaBase * MUL.summer25).toFixed(2);
+      const oct25d    = +(fbaBase * MUL.oct25).toFixed(2);
+      const bfcm25d   = +(fbaBase * MUL.bfcm25).toFixed(2);
+      const maxAvg    = Math.max(bfcm24d, summer25d, oct25d, bfcm25d);
+      const avgMo     = Math.round(maxAvg * 30);
+
+      // Estimated FBA inventory allocation from ShipHero
+      const fbaAvail    = Math.round(s.onHand   * 0.30);
+      const fbaReserved = Math.round(s.onHand   * 0.05);
+      const fbaInbound  = Math.round(s.onOrder  * 0.45);
+      const totalAMZ    = fbaAvail + fbaReserved + fbaInbound;
+
+      // Days of Supply
+      const dosAvail    = maxAvg > 0 ? fbaAvail    / maxAvg : Infinity;
+      const dosReserved = maxAvg > 0 ? fbaReserved / maxAvg : 0;
+      const dosInbound  = maxAvg > 0 ? fbaInbound  / maxAvg : 0;
+      const totalDOS    = maxAvg > 0 ? totalAMZ    / maxAvg : Infinity;
+
+      // Replenishment
+      const daysReq  = Math.max(0, TOTAL_TGT - totalDOS);
+      const invReq   = maxAvg > 0 ? Math.ceil(daysReq * maxAvg) : 0;
+      const status   = totalDOS >= TOTAL_TGT ? 'Not Required' : 'Required';
+      const priority = totalDOS < 45 ? 'Critical' : totalDOS >= TOTAL_TGT ? 'Not Required' : 'Normal';
+
+      // Accumulators
+      if (priority === 'Critical')      critCount++;
+      else if (priority === 'Normal')   reqCount++;
+      else                              okCount++;
+      totalInvReq += invReq;
+
+      // Row style
+      const rowBg = priority === 'Critical'
+        ? 'background: rgba(199,91,91,0.07);'
+        : priority === 'Normal'
+          ? 'background: rgba(196,162,104,0.05);'
+          : '';
+
+      // Priority badge
+      const prioBadge = priority === 'Critical'
+        ? `<span style="display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;background:rgba(199,91,91,0.18);color:#C75B5B;letter-spacing:0.04em;">CRITICAL</span>`
+        : priority === 'Normal'
+          ? `<span style="display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;background:rgba(196,162,104,0.18);color:#C4A268;letter-spacing:0.04em;">NORMAL</span>`
+          : `<span style="display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;background:rgba(142,168,130,0.14);color:#8EA882;letter-spacing:0.04em;">NOT REQ'D</span>`;
+
+      const statusBadge = status === 'Not Required'
+        ? `<span style="color:#8EA882;font-size:11px;font-weight:600;">✓ Not Required</span>`
+        : `<span style="color:#C4A268;font-size:11px;font-weight:600;">↑ Required</span>`;
+
+      const totalDOSColor = totalDOS < 45 ? '#C75B5B' : totalDOS < TOTAL_TGT ? '#D4AA70' : '#8EA882';
+
+      const sp = sellingPriority(s);
+      const spColor = sp === 'High' ? '#D4AA70' : '#8A8780';
+
+      const cell = 'padding:11px 8px; border-bottom:1px solid rgba(255,255,255,0.04); vertical-align:middle;';
+
+      return `<tr style="${rowBg}">
+        <td style="${cell} padding-left:20px; position:sticky; left:0; background:${priority==='Critical'?'#180d0d':priority==='Normal'?'#141209':'#111111'}; z-index:1;">
+          <code style="font-size:10px; color:#8A8780; letter-spacing:0.03em;">${s.sku}</code>
+        </td>
+        <td style="${cell} max-width:200px;">
+          <div style="font-size:12px; font-weight:500; color:#F0EDE8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:190px;" title="${s.name}">${s.name}</div>
+        </td>
+        <td style="${cell} text-align:center;">
+          <span style="font-size:10px; color:#8A8780; background:rgba(255,255,255,0.06); padding:2px 7px; border-radius:4px;">${s.cat}</span>
+        </td>
+        <td style="${cell} text-align:center;">
+          <span style="font-size:10px; font-weight:600; color:${spColor};">${sp}</span>
+        </td>
+        <!-- Amazon Stock -->
+        <td style="${cell} text-align:right; border-left:1px solid rgba(196,162,104,0.1); color:#E8DCC8; font-weight:500;">${fmtI(fbaAvail)}</td>
+        <td style="${cell} text-align:right; color:#8A8780;">${fmtI(fbaReserved)}</td>
+        <td style="${cell} text-align:right; color:#8A8780;">${fmtI(fbaInbound)}</td>
+        <td style="${cell} text-align:right; color:#C4A268; font-weight:700;">${fmtI(totalAMZ)}</td>
+        <!-- Sales per day -->
+        <td style="${cell} text-align:right; border-left:1px solid rgba(212,170,112,0.1); color:#8A8780;">${fmt1(bfcm24d)}</td>
+        <td style="${cell} text-align:right; color:#8A8780;">${fmt1(summer25d)}</td>
+        <td style="${cell} text-align:right; color:#8A8780;">${fmt1(oct25d)}</td>
+        <td style="${cell} text-align:right; color:#8A8780;">${fmt1(bfcm25d)}</td>
+        <td style="${cell} text-align:right; color:#D4AA70; font-weight:700;">${fmt1(maxAvg)}</td>
+        <td style="${cell} text-align:right; color:#8A8780;">${fmtI(avgMo)}</td>
+        <!-- Days of Supply -->
+        <td style="${cell} text-align:right; border-left:1px solid rgba(142,168,130,0.1); color:#8A8780;">${fmtD(dosAvail)}</td>
+        <td style="${cell} text-align:right; color:#8A8780;">${fmtD(dosReserved)}</td>
+        <td style="${cell} text-align:right; color:#8A8780;">${fmtD(dosInbound)}</td>
+        <td style="${cell} text-align:right; font-size:13px; font-weight:700; color:${totalDOSColor};">${fmtD(totalDOS)}</td>
+        <td style="${cell} text-align:center; color:#4A4845; font-size:11px;">90</td>
+        <td style="${cell} text-align:center; color:#4A4845; font-size:11px;">+8</td>
+        <!-- Replenishment -->
+        <td style="${cell} text-align:right; border-left:1px solid rgba(199,91,91,0.1); color:${daysReq > 0 ? '#C75B5B' : '#4A4845'}; font-weight:${daysReq > 0 ? '700' : '400'};">${daysReq > 0 ? '+' + Math.ceil(daysReq) : '—'}</td>
+        <td style="${cell} text-align:center;">${statusBadge}</td>
+        <td style="${cell} text-align:right; font-size:13px; font-weight:700; color:${invReq > 0 ? '#F0EDE8' : '#4A4845'};">${invReq > 0 ? fmtI(invReq) : '—'}</td>
+        <td style="${cell} text-align:center; padding-right:16px;">${prioBadge}</td>
+      </tr>`;
+    });
+
+    document.getElementById('fbaTableBody').innerHTML = rows.join('');
+
+    // KPI strip
+    const strip = document.getElementById('fba-kpi-strip');
+    const kpis = [
+      { label:'Critical SKUs',     value: critCount,  sub:'DOS ≤ 45 days',           bg:'rgba(199,91,91,0.12)',    bc:'rgba(199,91,91,0.3)',  vc:'#C75B5B'  },
+      { label:'Replenishment Req.', value: reqCount,   sub:'DOS 46–97 days',          bg:'rgba(196,162,104,0.10)', bc:'rgba(196,162,104,0.3)', vc:'#C4A268' },
+      { label:'Fully Stocked',      value: okCount,    sub:'DOS ≥ 98 days',            bg:'rgba(142,168,130,0.10)', bc:'rgba(142,168,130,0.3)', vc:'#8EA882' },
+      { label:'Total Units to Send',value: fmtI(totalInvReq), sub:'To reach 90-day FBA cover', bg:'rgba(212,170,112,0.08)', bc:'rgba(212,170,112,0.25)', vc:'#D4AA70' },
+    ];
+    kpis.forEach(k => {
+      strip.insertAdjacentHTML('beforeend', `
+        <div style="flex:1; min-width:160px; background:${k.bg}; border:1px solid ${k.bc}; border-radius:12px; padding:16px 20px;">
+          <div style="font-size:22px; font-weight:800; color:${k.vc}; letter-spacing:-0.02em;">${k.value}</div>
+          <div style="font-size:12px; font-weight:600; color:#F0EDE8; margin-top:3px;">${k.label}</div>
+          <div style="font-size:10.5px; color:#4A4845; margin-top:2px;">${k.sub}</div>
+        </div>`);
+    });
+  })();
+</script>
+</body>
+</html>
